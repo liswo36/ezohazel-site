@@ -1,9 +1,11 @@
 # 公式サイトの安全のためのヘッダー（11/16 追加）。
+# ページの中に書いたスタイル・スクリプトは、中身のハッシュ（sha256-…）を下の行に入れたものだけ動く。
+# index.html・about.html・404.html の <style>／<script> を書きかえたら、ここのハッシュも直す（tests/csp.test.mjs が、ずれを見つける。12/1：about と 404 の分が抜けていて、見た目が外れていた）。
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-wg3A67snCBdqs3hkk3SfwfDJoa75nKiMk1rPEFAIa2g=' 'sha256-BT/JCgGLh7pSRal9FNctvXmIbXMz/7+f8O2cpjnYrQg=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-5p6x/5NrixMYL2mhbqyYRD75FxYV44lCnlf+0mSTnbw=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-wg3A67snCBdqs3hkk3SfwfDJoa75nKiMk1rPEFAIa2g=' 'sha256-BT/JCgGLh7pSRal9FNctvXmIbXMz/7+f8O2cpjnYrQg=' 'sha256-eDG0Ddj5wMGy+laC34EywEjYnRH2je6QyqeeH54oOzM=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-5p6x/5NrixMYL2mhbqyYRD75FxYV44lCnlf+0mSTnbw=' 'sha256-tAXs43U/N7UNkHr2Fw69R7yOOBbPzkhengeyCa9tVO0=' 'sha256-KIj10R9vboJYHn/oVsGrB88G+qG7w2Q8JrjdXsquf84=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 # 配布データ（区画データなど）。ツール（plan.ezohazel.com・確認用ページ）から読めるようにする。公的に公開されたデータの再配布で、個人に関わる項目は含まない。
 /data/*
